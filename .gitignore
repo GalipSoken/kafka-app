@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+__pycache__/
+.venv/
+secrets/
+backups/
+*.dump
+*.bak
+.DS_Store
