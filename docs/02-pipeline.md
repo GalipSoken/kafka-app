@@ -1,26 +1,26 @@
-# 02 — Data pipeline
+# 02 — Veri toplama ve işleme akışı
 
-## Collection and persistence
+## Toplama ve depolama
 
-1. Collect QQQ and ^VIX OHLCV with yfinance. Use explicit adjustment settings and UTC timestamps for intraday data.
-2. Publish JSON events keyed by ticker to daily/minute Kafka topics. Include interval, source, event identifier and ingestion time.
-3. Daily collection overlaps recent sessions to capture corrections; minute collection polls periodically and replays recent history on recovery.
-4. Consumers validate events, write to PostgreSQL with UPSERT, then commit Kafka offsets. Database failures must not acknowledge unpersisted events.
-5. Use `(date,ticker)` and `(timestamp,ticker)` primary keys. Guard updates against older ingestion timestamps.
-6. Route malformed messages to a restricted dead-letter topic; acknowledge only after confirmed delivery. Avoid logging secrets.
+1. QQQ ve ^VIX OHLCV verileri yfinance ile alınır. Fiyat düzeltme ayarları açıkça belirlenir; dakikalık veriler UTC zaman damgasıyla saklanır.
+2. Ticker anahtarlı JSON mesajları günlük ve dakikalık Kafka topic'lerine gönderilir. Periyot, kaynak, olay kimliği ve yükleme zamanı eklenir.
+3. Günlük toplama son seansları tekrar kapsayarak düzeltmeleri yakalar; dakikalık toplama düzenli aralıklarla çalışır ve kurtarma sırasında yakın geçmişi yeniden işler.
+4. Consumer'lar olayları doğrular, PostgreSQL'e UPSERT ile yazar ve ardından Kafka offset'lerini commit eder. Veritabanı hatasında saklanmamış olaylar onaylanmaz.
+5. `(date,ticker)` ve `(timestamp,ticker)` birincil anahtarları kullanılır. Eski yükleme zamanına sahip güncellemelerin yeni kayıtları ezmesi önlenir.
+6. Hatalı mesajlar kısıtlı bir dead-letter topic'ine yönlendirilir; teslim doğrulandıktan sonra onaylanır. Hassas bilgiler loglanmaz.
 
-## Scheduling and recovery
+## Zamanlama ve kurtarma
 
-- Daily incremental collection: two scheduled runs per day; original design used 02:00 and 06:00 Europe/Istanbul.
-- Minute collection: continuous service with 60-second polling, recent-history recovery and a small bar-finalization delay.
-- Market calendar: NASDAQ sessions for QQQ and an appropriate CBOE calendar for VIX, with explicit exceptional-session handling.
-- Gap detection: compare expected session observations with stored records and retry missing intervals.
-- Quality checks: missing observations, OHLC consistency, uniqueness and source reconciliation.
-- Health checks: broker and database availability, consumer lag, container restarts and scheduled job status.
-- Serialize overlapping recovery jobs using a lock; persistent systemd timers recover missed runs.
+- Günlük artımlı toplama: günde iki zamanlanmış çalışma; asıl tasarımda Europe/Istanbul saat diliminde 02:00 ve 06:00.
+- Dakikalık toplama: 60 saniyede bir sorgulayan sürekli servis, yakın geçmişin kurtarılması ve bar'ın tamamlanması için küçük bir gecikme.
+- Piyasa takvimi: QQQ için NASDAQ, VIX için uygun CBOE takvimi; istisnai seanslar ayrıca yönetilir.
+- Eksik kayıt tespiti: beklenen seans gözlemleri saklanan kayıtlarla karşılaştırılır, eksik aralıklar yeniden alınır.
+- Kalite kontrolleri: eksik gözlemler, OHLC tutarlılığı, benzersizlik ve kaynakla karşılaştırma.
+- Sağlık kontrolleri: broker ve veritabanı erişimi, consumer lag, konteyner yeniden başlatmaları ve zamanlanmış görevlerin durumu.
+- Çakışan kurtarma görevleri kilitle sıraya alınır; kalıcı systemd timer'ları kaçırılan çalışmaları telafi eder.
 
-## Reliability and limitations
+## Güvenilirlik ve sınırlamalar
 
-The original deployment validated replay and idempotent persistence. Kafka-to-database delivery is at-least-once with idempotent writes, not a distributed exactly-once transaction. Yahoo data delays and revisions remain possible. Kafka retention and database backups are separate concerns. The public Python samples illustrate the main flow but do not recreate the full scheduler, market-calendar engine or recovery service.
+Asıl ortamda replay ve idempotent depolama doğrulanmıştır. Kafka'dan veritabanına teslimat en az bir kez (at-least-once) ve idempotent yazma esasına dayanır; dağıtık bir exactly-once işlemi değildir. Yahoo verilerinde gecikme ve düzeltme mümkündür. Kafka retention ve veritabanı yedekleri ayrı konulardır. Herkese açık Python örnekleri temel akışı gösterir; tam zamanlayıcı, piyasa takvimi motoru ve kurtarma servisini içermez.
 
-Next: Flink infrastructure, stateful features and event-time processing. Historical data beyond Kafka retention must be loaded from PostgreSQL when initializing long-window features.
+Sıradaki aşama: Flink altyapısı, stateful göstergeler ve event-time işleme. Uzun pencereli göstergeler başlatılırken Kafka retention süresini aşan geçmiş veriler PostgreSQL'den yüklenmelidir.

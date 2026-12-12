@@ -1,10 +1,10 @@
-"""Planned batch feature prototype; not deployed or a trading strategy."""
+"""Planlanan toplu gösterge prototipi; devreye alınmamıştır ve işlem stratejisi değildir."""
 import numpy as np
 import pandas as pd
 
 
 def calculate_features(prices: pd.DataFrame) -> pd.DataFrame:
-    """Input columns: date, ticker, close. One row per date/ticker."""
+    """Girdi sütunları: date, ticker, close. Her tarih/ticker için bir satır."""
     if prices.duplicated(["date", "ticker"]).any():
         raise ValueError("Duplicate price keys")
     df = prices.sort_values(["ticker", "date"]).copy()

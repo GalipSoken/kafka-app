@@ -1,11 +1,11 @@
-# Python reference examples
+# Python referans örnekleri
 
-These files are reconstructed educational examples, not the exact deployed v1.15 code. They are intended to explain the producer/consumer contract. Run in an isolated test environment first.
+Bu dosyalar öğrenme amacıyla yeniden oluşturulmuş örneklerdir; çalışan v1.15 kodunun birebir kopyası değildir. Producer/consumer veri sözleşmesini açıklamak için hazırlanmıştır. Önce izole bir test ortamında çalıştırılmalıdır.
 
-- `producer.py`: fetch daily or minute Yahoo Finance bars and publish keyed JSON events.
-- `consumer.py`: validate messages and persist using an idempotent UPSERT before committing offsets. Invalid messages stop processing rather than silently skipping; the original deployment also had a dead-letter path.
-- `features.py`: batch indicator prototype, not yet part of the deployed pipeline.
+- `producer.py`: Yahoo Finance üzerinden günlük veya dakikalık bar verilerini alır ve anahtarlı JSON olaylarını yayımlar.
+- `consumer.py`: mesajları doğrular, offset commit işleminden önce idempotent UPSERT ile saklar. Geçersiz mesajlar sessizce atlanmak yerine işlemeyi durdurur; asıl ortamda ayrıca dead-letter akışı bulunur.
+- `features.py`: toplu gösterge hesaplama prototipidir; henüz çalışan veri akışına dahil değildir.
 
-Use Python 3.12 and install dependencies with `pip install -r docs/python/requirements.txt`. Configure the environment from `.env.example` (load/export values yourself; scripts do not automatically load dotenv). Create the database tables and roles using the SQL examples, create Kafka topics, then run the consumer and producer in separate terminals. Use `python docs/python/producer.py 1d` or `python docs/python/producer.py 1m`.
+Python 3.12 kullanın ve bağımlılıkları `pip install -r docs/python/requirements.txt` ile kurun. Ortamı `.env.example` üzerinden yapılandırın (değerleri kendiniz yükleyin/export edin; betikler dotenv'i otomatik yüklemez). SQL örnekleriyle tabloları ve rolleri, ardından Kafka topic'lerini oluşturun. Consumer ve producer'ı ayrı terminallerde çalıştırın. `python docs/python/producer.py 1d` veya `python docs/python/producer.py 1m` komutunu kullanın.
 
-Minute retrieval is a single fetch, not the production scheduler. It excludes the latest two minutes as a conservative finalization rule. Daily fetch excludes the current New York calendar date. Market calendar, recovery, dead-letter delivery and production readiness checks are intentionally not reproduced in these samples.
+Dakikalık veri alma işlemi tek seferliktir, asıl zamanlayıcı değildir. Bar'ın tamamlanması için ihtiyatlı bir kural olarak son iki dakika dışlanır. Günlük veri alımında New York takvimine göre içinde bulunulan gün dışlanır. Piyasa takvimi, kurtarma, dead-letter teslimatı ve üretim ortamı hazırlık kontrolleri bu örneklerde bilinçli olarak yeniden oluşturulmamıştır.

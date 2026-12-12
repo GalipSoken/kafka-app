@@ -1,19 +1,19 @@
-# 03 — Monitoring and security
+# 03 — İzleme ve güvenlik
 
-## Access
+## Erişim
 
-- Kafka UI for topics, partitions, messages and consumer groups.
-- Grafana for read-only PostgreSQL queries and financial visualization.
-- Bind administrative HTTP services to loopback; use authenticated HTTPS access through a tunnel/reverse proxy. Require application authentication as an additional layer.
-- Restrict SSH to authorized keys; keep broker and database endpoints private where possible.
-- Separate writer and reader roles; enable row-level security and use TLS for remote PostgreSQL connections.
-- Store credentials in environment variables or mounted secrets; never commit live `.env` files, tokens, hostnames, IP addresses, tunnel IDs or private keys.
-- Back up source and database separately; exclude credentials from public backups and rotate any exposed secrets.
+- Kafka UI ile topic, partition, mesaj ve consumer group'lar izlenir.
+- Grafana ile salt okunur PostgreSQL sorguları ve finansal görselleştirmeler kullanılır.
+- Yönetim HTTP servisleri loopback adresine bağlanır; tünel veya reverse proxy üzerinden kimlik doğrulamalı HTTPS erişimi sağlanır. Ek katman olarak uygulama kimlik doğrulaması kullanılır.
+- SSH erişimi yetkili anahtarlarla sınırlandırılır; broker ve veritabanı uç noktaları mümkün olduğunca özel tutulur.
+- Yazma ve okuma rolleri ayrılır; satır düzeyinde güvenlik (RLS) etkinleştirilir ve uzak PostgreSQL bağlantılarında TLS kullanılır.
+- Kimlik bilgileri ortam değişkenlerinde veya bağlanan secret dosyalarında tutulur; gerçek `.env` dosyaları, token'lar, sunucu adları, IP adresleri, tünel kimlikleri ve özel anahtarlar Git'e eklenmez.
+- Kaynak kod ve veritabanı ayrı yedeklenir; herkese açık yedeklere kimlik bilgileri eklenmez, açığa çıkan sırlar yenilenir.
 
-## Market Overview dashboard
+## Market Overview dashboard'u
 
-The original dashboard has ten panels: latest VIX and QQQ prices, daily change for each, daily price history for each, minute price history for each, daily returns comparison and QQQ volume. Daily charts use a 90-day dashboard range; minute charts use a 24-hour relative override. Use relative rather than absolute dashboard time ranges for overrides. Time zone: Europe/Istanbul; refresh: one minute.
+Asıl dashboard on panel içerir: VIX ve QQQ son fiyatları, her ikisinin günlük değişimleri, günlük fiyat geçmişleri, dakikalık fiyat geçmişleri, günlük değişim karşılaştırması ve QQQ işlem hacmi. Günlük grafikler 90 günlük dashboard aralığını, dakikalık grafikler 24 saatlik relative time ayarını kullanır. Panel zaman ayarlarının çalışması için dashboard aralığı mutlak değil göreli olmalıdır. Saat dilimi: Europe/Istanbul; yenileme: bir dakika.
 
-See [Grafana queries](sql/03-grafana.sql). Use a read-only data source, Table format for stat values and Time series format for dated series. The original dashboard is not exported here because JSON exports may contain deployment identifiers.
+[Grafana sorgularına](sql/03-grafana.sql) bakılabilir. Salt okunur veri kaynağı, Stat değerleri için Table ve zaman serileri için Time series formatı kullanılır. JSON dışa aktarımları altyapı kimlikleri içerebileceğinden asıl dashboard burada yayımlanmamıştır.
 
-Technical Analysis, Risk & Volatility and Cross Asset Analysis are planned. No Flink deployment or advanced dashboard completion is claimed.
+Technical Analysis, Risk & Volatility ve Cross Asset Analysis planlanmaktadır. Flink kurulumu veya ileri dashboard'lar tamamlanmış olarak gösterilmemektedir.

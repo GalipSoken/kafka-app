@@ -1,5 +1,5 @@
-# SQL examples
+# SQL örnekleri
 
-Run `01-schema.sql` as a database administrator in a test PostgreSQL/Supabase project, then configure restricted login roles using `02-roles.sql`. Provision passwords through a secure administrative channel, never in a committed SQL file. `03-grafana.sql` contains individual queries to paste into Grafana (macros are expanded by Grafana, not PostgreSQL). `04-quality.sql` contains diagnostic queries. `05-features-preview.sql` contains optional, undeployed analytical examples.
+Test amaçlı bir PostgreSQL/Supabase projesinde veritabanı yöneticisi olarak `01-schema.sql` dosyasını çalıştırın; ardından `02-roles.sql` ile kısıtlı giriş rollerini yapılandırın. Şifreleri güvenli bir yönetim kanalıyla belirleyin; Git'e eklenen SQL dosyalarında tutmayın. `03-grafana.sql`, Grafana panellerine ayrı ayrı yapıştırılacak sorguları içerir (makroları PostgreSQL değil Grafana genişletir). `04-quality.sql` tanılama sorgularını, `05-features-preview.sql` ise isteğe bağlı, henüz devreye alınmamış analitik örnekleri içerir.
 
-The schema is based on the original pipeline contract; this is not a database dump or verified migration of the live environment. No existing tables should be overwritten without comparing their definitions and making a backup.
+Şema asıl veri akışı sözleşmesine dayanır; canlı ortamın veritabanı dökümü veya doğrulanmış bir migration değildir. Mevcut tabloların tanımları karşılaştırılmadan ve yedek alınmadan üzerine yazılmamalıdır.

@@ -1,4 +1,4 @@
-"""Educational consumer: fail closed, persist first, commit second."""
+"""Eğitim amaçlı consumer: hatada dur, önce kaydet, sonra commit et."""
 import json
 import math
 import os

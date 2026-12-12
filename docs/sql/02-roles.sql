@@ -1,5 +1,5 @@
--- One-time reference setup, run as authorized administrator in a fresh test DB.
--- NOLOGIN until passwords and access are provisioned securely out of band.
+-- Tek seferlik referans kurulum; yeni test veritabanında yetkili yöneticiyle çalıştırın.
+-- Şifre ve erişim güvenli bir kanaldan tanımlanana kadar NOLOGIN.
 CREATE ROLE kafka_writer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 5;
 CREATE ROLE grafana_reader NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 5;
 GRANT USAGE ON SCHEMA kafka_market TO kafka_writer, grafana_reader;
@@ -15,4 +15,4 @@ CREATE POLICY reader_daily_select ON kafka_market.daily_prices FOR SELECT TO gra
 CREATE POLICY reader_minute_select ON kafka_market.minute_prices FOR SELECT TO grafana_reader USING (true);
 ALTER ROLE grafana_reader SET default_transaction_read_only = on;
 ALTER ROLE grafana_reader SET statement_timeout = '30s';
--- Grant CONNECT on the actual database if required; enable LOGIN only after secure password provisioning.
+-- Gerekirse ilgili veritabanına CONNECT verin; güvenli şifre tanımlandıktan sonra LOGIN açın.

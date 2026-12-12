@@ -1,5 +1,5 @@
--- Planned indicators: illustrative queries, not deployed dashboards.
--- Require full observation windows; compute before applying chart date filters.
+-- Planlanan göstergeler: örnek sorgular; devreye alınmış dashboard değildir.
+-- Tam gözlem penceresi gerektirir; grafik tarih filtresinden önce hesaplayın.
 WITH p AS (
  SELECT date,ticker,close,LAG(close) OVER (PARTITION BY ticker ORDER BY date) AS previous_close
  FROM kafka_market.daily_prices
@@ -13,7 +13,7 @@ SELECT date,ticker,close,
 FROM r
 WINDOW w AS (PARTITION BY ticker ORDER BY date ROWS BETWEEN 19 PRECEDING AND CURRENT ROW),
        v AS (PARTITION BY ticker ORDER BY date ROWS BETWEEN 20 PRECEDING AND CURRENT ROW);
--- Cross-asset returns on common observation dates (align prices before computing returns).
+-- Ortak gözlem tarihlerinde varlıklar arası getiriler (getirilerden önce fiyat tarihlerini eşleştirin).
 WITH aligned AS (
  SELECT q.date,q.close AS qqq,v.close AS vix
  FROM kafka_market.daily_prices q JOIN kafka_market.daily_prices v ON q.date=v.date

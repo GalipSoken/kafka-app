@@ -1,4 +1,4 @@
-"""Single-run educational market data producer; not the deployed scheduler."""
+"""Tek seferlik eğitim amaçlı piyasa verisi producer; çalışan zamanlayıcı değildir."""
 import json
 import os
 import sys
